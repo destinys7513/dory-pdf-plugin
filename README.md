@@ -5,7 +5,7 @@ Plugin público para [Wan2GP](https://github.com/deepbeepmeep/Wan2GP) creado por
 Permite importar documentos PDF y utilizarlos como fuente para generación de imágenes y vídeos:
 
 - PDF local o descargado desde una URL `http://` / `https://`.
-- Extracción de texto seleccionable.
+- Extracción de texto seleccionable, con entrada editable de hasta 120.000 caracteres.
 - OCR automático para páginas escaneadas mediante RapidOCR.
 - Selector de idioma OCR.
 - Renderizado de páginas a imágenes PNG.

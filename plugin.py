@@ -19,7 +19,8 @@ from shared.utils.video_decode import resolve_media_binary
 PLUGIN_ID = "Wan2GPPDFImport"
 OUTPUT_DIR = Path("outputs") / "pdf_import"
 MAX_RENDER_PAGES = 60
-MAX_PROMPT_CHARS = 30000
+# Allows long PDFs to remain editable without truncating their extracted text.
+MAX_PROMPT_CHARS = 120000
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
 
 
@@ -74,7 +75,7 @@ class PDFImportPlugin(WAN2GPPlugin):
     def __init__(self):
         super().__init__()
         self.name = "DORY PDF plug in"
-        self.version = "0.4.0"
+        self.version = "0.4.1"
         self.description = "Import PDFs, generate one task per page, and assemble ordered results into a video sequence."
         self.type = ["app"]
         self._ocr_engines = {}
@@ -514,12 +515,14 @@ class PDFImportPlugin(WAN2GPPlugin):
         status = gr.Markdown("Selecciona un PDF y pulsa **Procesar PDF**.")
         extracted_text = gr.Textbox(
             label="Texto extraído",
-            lines=12,
-            placeholder="El texto del PDF aparecerá aquí...",
+            lines=20,
+            max_length=MAX_PROMPT_CHARS,
+            placeholder="El texto completo del PDF aparecerá aquí...",
         )
         prompt_text = gr.Textbox(
             label="Prompt que se importará (editable)",
-            lines=8,
+            lines=12,
+            max_length=MAX_PROMPT_CHARS,
             placeholder="Edita aquí el prompt antes de enviarlo al generador...",
         )
         rendered_pages = gr.Gallery(
